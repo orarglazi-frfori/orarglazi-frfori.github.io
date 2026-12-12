@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Obi - Tesla</title>
+<style>
+  body { margin: 0; font: 17px/1.6 -apple-system, "Segoe UI", Arial, sans-serif; background: #0b0b10; color: #eee; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 22px; text-align: center; }
+  code { display: block; direction: ltr; word-break: break-all; background: #17171e; border: 1px solid #2a2a35;
+         border-radius: 14px; padding: 16px; margin: 18px 0; font-size: 15px; user-select: all; }
+  button { font: inherit; font-weight: 700; color: #fff; background: linear-gradient(135deg,#7c3aed,#db2777); border: 0;
+           border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+  p { color: #b8b8c4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🚗 Tesla ← עובי</h1>
+  <div id="ok" hidden>
+    <p>העתק את הקוד והדבק אותו בטרמינל של ה-VM, בשורה <b>Code:</b></p>
+    <code id="code"></code>
+    <button id="copy">העתק קוד</button>
+    <p style="margin-top:22px;font-size:14px">הקוד פג תוך דקות ספורות, ואפשר להשתמש בו רק יחד עם המפתח הסודי שנמצא ב-VM.</p>
+  </div>
+  <p id="err" hidden></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code");
+  if (code) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("ok").hidden = false;
+    document.getElementById("copy").onclick = () => navigator.clipboard.writeText(code).then(() => {
+      document.getElementById("copy").textContent = "הועתק ✓";
+    });
+    history.replaceState(null, "", location.pathname);  // don't keep the code in the address bar or history
+  } else {
+    const e = document.getElementById("err");
+    e.textContent = "לא התקבל קוד מטסלה" + (q.get("error") ? ": " + q.get("error") : ".");
+    e.hidden = false;
+  }
+</script>
+</body>
+</html>
